@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sowmya Kondepati — Java Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700;800&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:   #F9F6F0;
+  --cream2:  #F2EDE3;
+  --cream3:  #EAE3D5;
+  --forest:  #1C4532;
+  --forest2: #2D6A4F;
+  --gold:    #B7791F;
+  --gold-lt: #FEF3C7;
+  --rust:    #C2410C;
+  --ink:     #1A1209;
+  --ink2:    #3D3322;
+  --ink3:    #7C6F5B;
+  --white:   #FFFFFF;
+  --border:  #DDD6C8;
+  --r:       10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--cream2)}
+::-webkit-scrollbar-thumb{background:var(--forest)}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  background:rgba(249,246,240,0.93);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:700;color:var(--ink);
+  letter-spacing:0.02em;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--forest);
+  animation:breathe 3s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-size:12px;font-weight:600;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--ink3);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--forest)}
+.nav-hire{
+  font-size:12px;font-weight:700;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--white);
+  background:var(--forest);padding:9px 22px;
+  text-decoration:none;transition:background .2s,transform .2s;
+}
+.nav-hire:hover{background:var(--forest2);transform:translateY(-1px)}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding-top:60px;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  background:var(--forest);
+  padding:80px 64px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-left::before{
+  content:'SK';
+  position:absolute;bottom:-60px;left:-20px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:280px;font-weight:700;
+  color:rgba(255,255,255,0.04);
+  line-height:1;pointer-events:none;
+  letter-spacing:-10px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-bottom:32px;
+  font-size:11px;font-weight:700;letter-spacing:0.15em;
+  text-transform:uppercase;color:rgba(255,255,255,0.5);
+  animation:fadeUp .5s ease both;
+}
+.hero-eyebrow span{
+  width:28px;height:1px;background:var(--gold);display:inline-block;
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,6vw,88px);
+  font-weight:700;line-height:.95;
+  color:var(--white);letter-spacing:-2px;
+  margin-bottom:8px;
+  animation:fadeUp .5s .08s ease both;
+}
+.hero-name em{
+  font-style:italic;
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,0.6);
+}
+.hero-role{
+  font-size:14px;font-weight:500;letter-spacing:0.06em;
+  color:rgba(255,255,255,0.55);margin-bottom:40px;
+  text-transform:uppercase;
+  animation:fadeUp .5s .16s ease both;
+}
+.hero-desc{
+  font-size:15px;line-height:1.85;
+  color:rgba(255,255,255,0.7);
+  max-width:400px;margin-bottom:48px;
+  animation:fadeUp .5s .24s ease both;
+}
+.hero-btns{
+  display:flex;gap:14px;
+  animation:fadeUp .5s .32s ease both;
+}
+.btn-cream{
+  padding:14px 30px;
+  background:var(--cream);color:var(--forest);
+  font-size:12px;font-weight:800;letter-spacing:0.1em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all .2s;
+}
+.btn-cream:hover{background:var(--white);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.2)}
+.btn-outline-w{
+  padding:14px 30px;
+  background:transparent;color:rgba(255,255,255,0.7);
+  font-size:12px;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;text-decoration:none;
+  border:1.5px solid rgba(255,255,255,0.25);
+  transition:all .2s;
+}
+.btn-outline-w:hover{border-color:rgba(255,255,255,0.6);color:var(--white)}
+
+/* hero right */
+.hero-right{
+  background:var(--cream2);
+  padding:80px 64px;
+  display:flex;flex-direction:column;justify-content:center;
+  border-left:1px solid var(--border);
+  animation:fadeLeft .6s .4s ease both;
+}
+.hero-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px}
+.hstat{
+  background:var(--white);
+  border:1px solid var(--border);
+  padding:24px 20px;
+  position:relative;
+  transition:box-shadow .2s,transform .2s;
+}
+.hstat:hover{box-shadow:0 8px 24px rgba(28,69,50,0.12);transform:translateY(-3px)}
+.hstat::before{
+  content:'';position:absolute;top:0;left:0;
+  width:3px;height:100%;background:var(--forest);
+}
+.hstat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:44px;font-weight:700;color:var(--forest);line-height:1;
+  margin-bottom:6px;
+}
+.hstat-n small{font-size:22px;color:var(--gold)}
+.hstat-l{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em}
+
+.hero-stack-label{
+  font-size:11px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--ink3);
+  margin-bottom:12px;
+}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.h-chip{
+  font-family:'Inconsolata',monospace;
+  font-size:12px;font-weight:500;
+  padding:5px 12px;
+  background:var(--cream);border:1px solid var(--border);
+  color:var(--ink2);
+  transition:background .18s,border-color .18s,color .18s;
+}
+.h-chip:hover{background:var(--forest);color:var(--white);border-color:var(--forest)}
+
+.hero-available{
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:600;color:var(--forest2);
+}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:breathe 2s infinite}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+
+/* ─── SECTION ─── */
+.section{padding:96px 48px}
+.w{max-width:1160px;margin:0 auto}
+.eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--forest);
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:16px;
+}
+.eyebrow::after{content:'';flex:0 0 40px;height:1px;background:var(--forest)}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,4vw,56px);font-weight:700;
+  color:var(--ink);letter-spacing:-1.5px;line-height:1.05;
+  margin-bottom:64px;
+}
+.sec-title em{color:var(--forest);font-style:italic}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ─── ABOUT ─── */
+.about-sec{background:var(--white);border-top:1px solid var(--border)}
+.about-layout{display:grid;grid-template-columns:5fr 4fr;gap:80px;align-items:start}
+.about-body p{font-size:15px;line-height:1.95;color:var(--ink2);margin-bottom:20px}
+.hl{color:var(--forest);font-weight:700}
+
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pill{
+  background:var(--cream2);border:1px solid var(--border);
+  padding:20px 18px;
+  transition:all .2s;position:relative;overflow:hidden;
+}
+.pill::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--forest);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.pill:hover{background:var(--white);box-shadow:0 6px 20px rgba(28,69,50,0.1);transform:translateY(-3px)}
+.pill:hover::after{transform:scaleX(1)}
+.pill-ico{font-size:22px;margin-bottom:10px;display:block}
+.pill-t{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.pill-d{font-size:12px;color:var(--ink3);line-height:1.65}
+
+/* ─── NUMBERS STRIP ─── */
+.nums-strip{
+  background:var(--cream3);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:64px 48px;
+}
+.nums-grid{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  divide-x:1px solid var(--border);
+}
+.num-item{
+  padding:0 40px;
+  border-right:1px solid var(--border);
+  text-align:center;
+}
+.num-item:first-child{padding-left:0}
+.num-item:last-child{border-right:none}
+.num-fig{
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px;font-weight:700;line-height:1;
+  color:var(--forest);margin-bottom:8px;
+}
+.num-fig sup{font-size:30px;color:var(--gold)}
+.num-lbl{font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em;line-height:1.5}
+
+/* ─── SKILLS ─── */
+.skills-sec{background:var(--cream)}
+.skills-layout{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.sk-cell{
+  background:var(--cream);
+  padding:28px 24px;
+  transition:background .2s;
+}
+.sk-cell:hover{background:var(--white)}
+.sk-cat{
+  font-size:11px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--forest);
+  margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.sk-cat::before{content:'';width:20px;height:1px;background:var(--gold);display:inline-block}
+.sk-tags{display:flex;flex-wrap:wrap;gap:7px}
+.sk-tag{
+  font-family:'Inconsolata',monospace;
+  font-size:12px;font-weight:500;color:var(--ink2);
+  padding:4px 10px;
+  background:var(--cream2);border:1px solid var(--border);
+  transition:all .15s;
+}
+.sk-tag:hover{background:var(--forest);color:var(--white);border-color:var(--forest)}
+.sk-tag.hot{
+  background:var(--gold-lt);color:var(--gold);
+  border-color:#F6D860;font-weight:600;
+}
+
+/* ─── EXPERIENCE ─── */
+.exp-sec{background:var(--white);border-top:1px solid var(--border)}
+.exp-stack{display:flex;flex-direction:column;gap:32px}
+
+.exp-card{
+  border:1.5px solid var(--border);
+  background:var(--cream);
+  overflow:hidden;
+  transition:box-shadow .25s,transform .25s,border-color .25s;
+}
+.exp-card:hover{
+  box-shadow:0 16px 48px rgba(28,69,50,0.12);
+  transform:translateY(-4px);
+  border-color:#A7C4B5;
+}
+
+.exp-top{
+  display:grid;grid-template-columns:1fr auto;
+  gap:24px;align-items:start;
+  padding:32px 36px 24px;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+}
+.exp-co{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:700;color:var(--ink);
+  letter-spacing:-0.5px;margin-bottom:4px;
+}
+.exp-ttl{
+  font-size:14px;font-weight:700;color:var(--forest);
+  margin-bottom:4px;letter-spacing:0.03em;
+}
+.exp-meta{font-size:13px;color:var(--ink3)}
+
+.exp-right{text-align:right}
+.exp-date{
+  font-family:'Inconsolata',monospace;
+  font-size:12px;color:var(--ink3);
+  background:var(--cream2);
+  padding:6px 14px;border:1px solid var(--border);
+  display:inline-block;margin-bottom:8px;
+}
+.badge{
+  display:inline-block;padding:4px 14px;
+  font-size:10px;font-weight:800;letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+.badge-live{background:var(--forest);color:var(--white)}
+.badge-past{background:var(--cream3);color:var(--ink3);border:1px solid var(--border)}
+
+.exp-body{padding:28px 36px 32px}
+.exp-ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.exp-ul li{
+  font-size:14px;line-height:1.8;color:var(--ink2);
+  display:flex;gap:14px;
+}
+.exp-ul li::before{
+  content:'';flex-shrink:0;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--forest);margin-top:9px;
+}
+.exp-ul li strong{color:var(--ink);font-weight:700}
+
+.exp-chips{display:flex;flex-wrap:wrap;gap:7px}
+.exp-chip{
+  font-family:'Inconsolata',monospace;
+  font-size:11px;font-weight:500;
+  padding:4px 11px;
+  background:var(--forest);color:var(--white);
+  opacity:.75;
+  transition:opacity .15s;
+}
+.exp-chip:hover{opacity:1}
+
+/* ─── FOCUS CARDS ─── */
+.focus-sec{
+  background:var(--cream2);
+  border-top:1px solid var(--border);
+}
+.focus-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.fc{
+  background:var(--white);border:1.5px solid var(--border);
+  padding:36px 32px;
+  position:relative;overflow:hidden;
+  transition:all .25s;
+}
+.fc::before{
+  content:attr(data-num);
+  position:absolute;top:-20px;right:16px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:120px;font-weight:700;
+  color:rgba(28,69,50,0.05);
+  line-height:1;pointer-events:none;
+}
+.fc:hover{
+  box-shadow:0 12px 40px rgba(28,69,50,0.13);
+  transform:translateY(-5px);
+  border-color:#A7C4B5;
+}
+.fc-ico{
+  width:48px;height:48px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:18px;
+  background:var(--cream2);border:1px solid var(--border);
+}
+.fc-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;color:var(--ink);
+  margin-bottom:10px;letter-spacing:-0.3px;
+}
+.fc-desc{font-size:14px;color:var(--ink3);line-height:1.8;margin-bottom:18px}
+.fc-tags{display:flex;flex-wrap:wrap;gap:7px}
+.fc-tag{
+  font-family:'Inconsolata',monospace;
+  font-size:11px;font-weight:500;
+  padding:3px 10px;
+  border:1px solid var(--border);color:var(--ink2);
+  background:var(--cream);
+}
+
+/* ─── EDUCATION ─── */
+.edu-sec{background:var(--white);border-top:1px solid var(--border)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.edu-card{
+  background:var(--cream);border:1.5px solid var(--border);
+  padding:32px;display:flex;gap:22px;align-items:flex-start;
+  transition:all .22s;
+}
+.edu-card:hover{
+  box-shadow:0 8px 28px rgba(28,69,50,0.1);
+  transform:translateY(-3px);border-color:#A7C4B5;
+}
+.edu-ico{
+  width:52px;height:52px;flex-shrink:0;
+  background:var(--forest);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--white);
+}
+.edu-deg{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:5px;line-height:1.3}
+.edu-school{font-size:13px;font-weight:600;color:var(--forest);margin-bottom:5px}
+.edu-yr{font-family:'Inconsolata',monospace;font-size:11px;color:var(--ink3)}
+
+/* ─── CONTACT ─── */
+.contact-sec{
+  background:var(--forest);
+  padding:96px 48px;
+}
+.contact-inner{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.contact-left .eyebrow{color:rgba(255,255,255,0.45)}
+.contact-left .eyebrow::after{background:var(--gold)}
+.contact-left .sec-title{
+  color:var(--white);margin-bottom:20px;
+}
+.contact-left .sec-title em{color:var(--gold)}
+.contact-left p{font-size:15px;color:rgba(255,255,255,0.65);line-height:1.85}
+
+.contact-links{display:flex;flex-direction:column;gap:14px}
+.c-btn{
+  display:flex;align-items:center;gap:16px;
+  padding:18px 24px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.15);
+  color:var(--white);font-size:14px;font-weight:600;
+  text-decoration:none;
+  transition:all .2s;letter-spacing:0.03em;
+}
+.c-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.3);transform:translateX(6px)}
+.c-ico{
+  width:40px;height:40px;flex-shrink:0;
+  background:rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.c-label{font-size:12px;color:rgba(255,255,255,0.45);display:block;margin-top:2px;font-weight:400}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--ink);color:rgba(255,255,255,0.35);
+  padding:28px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;
+}
+.foot-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:700;color:rgba(255,255,255,0.8);
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1080px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .skills-layout{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .section{padding:72px 20px}
+  .nums-strip{padding:48px 20px}
+  .nums-grid,.about-layout,.focus-grid,.edu-grid{grid-template-columns:1fr}
+  .num-item{border-right:none;border-bottom:1px solid var(--border);padding:24px 0}
+  .pillars{grid-template-columns:1fr}
+  .skills-layout{grid-template-columns:1fr}
+  .exp-top{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:24px}
+  .hero-left{padding:80px 28px 60px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    Sowmya Kondepati
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:sowmyakondepati@email.com" class="nav-hire">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span></span>Java Backend Developer</div>
+    <h1 class="hero-name">Sowmya<br><em>Kondepati</em></h1>
+    <p class="hero-role">Cloud-Native · Microservices · AI Integration</p>
+    <p class="hero-desc">
+      Architecting distributed systems that power banking platforms and government services at scale.
+      From Kafka event pipelines to LLM retrieval engines — backend infrastructure built to last.
+    </p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-cream">View Work</a>
+      <a href="#contact" class="btn-outline-w">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stat-grid">
+      <div class="hstat">
+        <div class="hstat-n">4<small>+ yrs</small></div>
+        <div class="hstat-l">Experience</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n" style="font-size:28px;line-height:1.2">40–70<small>%</small></div>
+        <div class="hstat-l">Latency Cut</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">85<small>%</small></div>
+        <div class="hstat-l">Test Coverage</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">50<small>%</small></div>
+        <div class="hstat-l">AI Accuracy+</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:8px">
+      <div class="hero-stack-label">Core Stack</div>
+      <div class="hero-chips">
+        <span class="h-chip">Spring Boot</span>
+        <span class="h-chip">Kafka</span>
+        <span class="h-chip">AWS ECS/EKS</span>
+        <span class="h-chip">Kubernetes</span>
+        <span class="h-chip">Redis</span>
+        <span class="h-chip">Java 17+</span>
+        <span class="h-chip">LLM Retrieval</span>
+        <span class="h-chip">Terraform</span>
+        <span class="h-chip">OAuth2/JWT</span>
+        <span class="h-chip">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="hero-available">
+      <div class="avail-dot"></div>
+      Open to new opportunities
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-sec section" id="about">
+  <div class="w">
+    <div class="about-layout reveal">
+      <div class="about-body">
+        <div class="eyebrow">About</div>
+        <h2 class="sec-title">Building systems<br>that <em>perform.</em></h2>
+        <p>I'm a Java Backend Developer with <span class="hl">4+ years of experience</span> designing and delivering distributed systems that power high-volume banking platforms and government services at scale — serving millions of transactions daily.</p>
+        <p>Currently at <span class="hl">EPAM Systems</span>, I architect secure microservices while also integrating LLM retrieval services, semantic search pipelines, and AI governance frameworks — bridging traditional backend engineering with next-generation AI capabilities.</p>
+        <p>I hold an <span class="hl">MS in Computer Science</span> from Northwest Missouri State University (2023–2024). I bring full ownership mindset — from system design and security hardening to CI/CD automation and production support.</p>
+      </div>
+      <div>
+        <div class="pillars">
+          <div class="pill">
+            <span class="pill-ico">⚡</span>
+            <div class="pill-t">Performance</div>
+            <div class="pill-d">Redis caching & query optimization delivering 40–70% latency reductions in production.</div>
+          </div>
+          <div class="pill">
+            <span class="pill-ico">🔐</span>
+            <div class="pill-t">Security</div>
+            <div class="pill-d">OAuth2, JWT, mTLS, RBAC & SAST — security as architecture, not an afterthought.</div>
+          </div>
+          <div class="pill">
+            <span class="pill-ico">🤖</span>
+            <div class="pill-t">AI / LLM</div>
+            <div class="pill-d">Production LLM retrieval microservices and embeddings-based semantic search at enterprise scale.</div>
+          </div>
+          <div class="pill">
+            <span class="pill-ico">☁️</span>
+            <div class="pill-t">Cloud-Native</div>
+            <div class="pill-d">AWS ECS/EKS Fargate, Kubernetes, Terraform IaC, full CI/CD from commit to production.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="nums-strip">
+  <div class="nums-grid reveal">
+    <div class="num-item">
+      <div class="num-fig">40<sup>–70%</sup></div>
+      <div class="num-lbl">API Latency Reduction<br>via Redis Caching</div>
+    </div>
+    <div class="num-item">
+      <div class="num-fig">85<sup>%+</sup></div>
+      <div class="num-lbl">Test Coverage<br>JUnit5 &amp; Mockito</div>
+    </div>
+    <div class="num-item">
+      <div class="num-fig">20<sup>–30%</sup></div>
+      <div class="num-lbl">Dev Cycle Faster<br>with GitHub Copilot</div>
+    </div>
+    <div class="num-item">
+      <div class="num-fig">50<sup>%+</sup></div>
+      <div class="num-lbl">LLM Retrieval<br>Accuracy Boost</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="skills-sec section" id="skills">
+  <div class="w">
+    <div class="eyebrow">Technical Stack</div>
+    <h2 class="sec-title">What I build <em>with.</em></h2>
+    <div class="skills-layout reveal">
+      <div class="sk-cell">
+        <div class="sk-cat">Languages</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Java 17+</span>
+          <span class="sk-tag">Python</span>
+          <span class="sk-tag">SQL</span>
+          <span class="sk-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="sk-cell">
+        <div class="sk-cat">Frameworks</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Spring Boot</span>
+          <span class="sk-tag">Spring Cloud</span>
+          <span class="sk-tag">Spring Security</span>
+          <span class="sk-tag">Hibernate / JPA</span>
+          <span class="sk-tag">React.js</span>
+        </div>
+      </div>
+      <div class="sk-cell">
+        <div class="sk-cat">Messaging &amp; APIs</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Apache Kafka</span>
+          <span class="sk-tag">RabbitMQ</span>
+          <span class="sk-tag">REST / OpenAPI</span>
+          <span class="sk-tag">Spring Cloud Gateway</span>
+        </div>
+      </div>
+      <div class="sk-cell">
+        <div class="sk-cat">Databases &amp; Cache</div>
+        <div class="sk-tags">
+          <span class="sk-tag">PostgreSQL</span>
+          <span class="sk-tag">MySQL</span>
+          <span class="sk-tag">Oracle</span>
+          <span class="sk-tag">MongoDB</span>
+          <span class="sk-tag">DynamoDB</span>
+          <span class="sk-tag">Redis</span>
+        </div>
+      </div>
+      <div class="sk-cell">
+        <div class="sk-cat">Cloud &amp; DevOps</div>
+        <div class="sk-tags">
+          <span class="sk-tag">AWS ECS / EKS</span>
+          <span class="sk-tag">Kubernetes</span>
+          <span class="sk-tag">Docker</span>
+          <span class="sk-tag">Terraform</span>
+          <span class="sk-tag">GitLab CI</span>
+          <span class="sk-tag">Jenkins</span>
+        </div>
+      </div>
+      <div class="sk-cell">
+        <div class="sk-cat">AI &amp; Emerging ✦</div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">LLM Retrieval</span>
+          <span class="sk-tag hot">Semantic Search</span>
+          <span class="sk-tag hot">Embeddings</span>
+          <span class="sk-tag hot">Prompt Engineering</span>
+          <span class="sk-tag hot">Agentic AI</span>
+          <span class="sk-tag hot">GitHub Copilot</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-sec section" id="experience">
+  <div class="w">
+    <div class="eyebrow">Work History</div>
+    <h2 class="sec-title">Where I've <em>delivered.</em></h2>
+    <div class="exp-stack">
+
+      <!-- EPAM -->
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-co">EPAM Systems</div>
+            <div class="exp-ttl">Java Developer</div>
+            <div class="exp-meta">📍 United States</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-date">Jan 2025 → Present</div><br>
+            <span class="badge badge-live">Current Role</span>
+          </div>
+        </div>
+        <div class="exp-body">
+          <ul class="exp-ul">
+            <li><span>Architected <strong>secure banking microservices</strong> with Spring Boot + API-first OpenAPI design, handling millions of high-volume financial transactions daily.</span></li>
+            <li><span>Designed <strong>Kafka event-driven architecture</strong> processing millions of daily banking transactions — producers, consumers, retry logic, idempotent processing, and Dead Letter Queues.</span></li>
+            <li><span>Integrated <strong>Redis distributed caching</strong> achieving <strong>40–70% API latency reduction</strong>; applied Resilience4j circuit breakers for upstream service fault tolerance.</span></li>
+            <li><span>Built <strong>LLM retrieval microservices</strong> with embeddings-based semantic search, improving document relevance accuracy by <strong>40–50%</strong> across enterprise AI datasets.</span></li>
+            <li><span>Implemented <strong>OAuth2 Authorization Code &amp; Device Code flows</strong> with JWT, RBAC, method-level security; integrated Veracode SAST + SonarQube into every CI/CD pipeline.</span></li>
+            <li><span>Grew <strong>test coverage from 50% → 85%+</strong> with JUnit5 and Mockito across service, repository, and controller layers.</span></li>
+            <li><span>Deployed on <strong>Kubernetes (OpenShift)</strong> and <strong>AWS ECS Fargate</strong> with automated CI/CD (ECR → ECS), enabling zero-downtime scalable deployments.</span></li>
+          </ul>
+          <div class="exp-chips">
+            <span class="exp-chip">Spring Boot</span><span class="exp-chip">Kafka</span><span class="exp-chip">Redis</span>
+            <span class="exp-chip">AWS ECS</span><span class="exp-chip">Kubernetes</span><span class="exp-chip">LLM Retrieval</span>
+            <span class="exp-chip">OAuth2 / JWT</span><span class="exp-chip">PostgreSQL</span><span class="exp-chip">Docker</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wipro -->
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-co">Wipro</div>
+            <div class="exp-ttl">Java Developer</div>
+            <div class="exp-meta">📍 India</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-date">Apr 2022 → Jul 2023</div><br>
+            <span class="badge badge-past">Previous</span>
+          </div>
+        </div>
+        <div class="exp-body">
+          <ul class="exp-ul">
+            <li><span>Built highly scalable <strong>Spring Boot microservices for government benefit systems</strong> using domain-driven design and Spring Data JPA for high-throughput transactional loads.</span></li>
+            <li><span>Designed centralized <strong>Spring Cloud Gateway</strong> for OAuth2/JWT validation, rate limiting, and request filtering across MySQL, PostgreSQL, Oracle, MongoDB, and DynamoDB.</span></li>
+            <li><span>Built asynchronous <strong>Kafka producers/consumers</strong> with retry strategies, idempotency, and DLQ mechanisms; integrated Redis caching to significantly reduce database load.</span></li>
+            <li><span>Provisioned <strong>AWS infrastructure</strong> (VPCs, ECS Fargate, ECR, IAM) using Terraform IaC — auto-scaling, traffic splitting, and zero-downtime blue/green deployments.</span></li>
+            <li><span>Automated end-to-end <strong>CI/CD with GitLab CI + AWS CodePipeline</strong> across Dev, UAT, and Production; leveraged GitHub Copilot for <strong>20–30% dev time reduction</strong>.</span></li>
+          </ul>
+          <div class="exp-chips">
+            <span class="exp-chip">Spring Boot</span><span class="exp-chip">Terraform</span><span class="exp-chip">AWS Fargate</span>
+            <span class="exp-chip">MongoDB</span><span class="exp-chip">DynamoDB</span><span class="exp-chip">GitLab CI</span><span class="exp-chip">Kafka</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zensar -->
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-co">Zensar Technologies</div>
+            <div class="exp-ttl">Junior Java Developer</div>
+            <div class="exp-meta">📍 India</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-date">May 2019 → Jun 2021</div><br>
+            <span class="badge badge-past">Previous</span>
+          </div>
+        </div>
+        <div class="exp-body">
+          <ul class="exp-ul">
+            <li><span>Developed Spring Boot microservices with <strong>Spring Security, Spring Cloud, and Hibernate</strong>; documented REST APIs with Swagger/OpenAPI specifications.</span></li>
+            <li><span>Integrated <strong>Okta SSO</strong> for single sign-on access; implemented multithreading and concurrency best practices boosting application throughput significantly.</span></li>
+            <li><span>Optimized <strong>Oracle/MySQL query performance</strong> through indexing and connection pool tuning; provisioned AWS (ECS/EKS) infrastructure using Terraform and CloudFormation.</span></li>
+            <li><span>Built <strong>Jenkins CI/CD pipelines</strong> across Dev, UAT, and Production; performed JMeter load testing to identify and resolve performance bottlenecks.</span></li>
+            <li><span>Delivered <strong>production support</strong>, maintained SLA compliance, and modernized legacy Spring Boot codebases reducing technical debt.</span></li>
+          </ul>
+          <div class="exp-chips">
+            <span class="exp-chip">Spring Boot</span><span class="exp-chip">Okta SSO</span><span class="exp-chip">Jenkins</span>
+            <span class="exp-chip">Oracle / MySQL</span><span class="exp-chip">Docker</span><span class="exp-chip">JMeter</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS/EXPERTISE -->
+<section class="focus-sec section" id="expertise">
+  <div class="w">
+    <div class="eyebrow">Expertise</div>
+    <h2 class="sec-title">Domains I <em>own.</em></h2>
+    <div class="focus-grid reveal">
+      <div class="fc" data-num="01">
+        <div class="fc-ico">⚙️</div>
+        <div class="fc-title">Microservices Architecture</div>
+        <p class="fc-desc">End-to-end distributed event-driven systems. Spring Cloud Gateway, Resilience4j circuit breakers, service mesh patterns, and API-first development scaling to millions of daily transactions.</p>
+        <div class="fc-tags">
+          <span class="fc-tag">Spring Boot</span><span class="fc-tag">Kafka</span>
+          <span class="fc-tag">Resilience4j</span><span class="fc-tag">OpenAPI</span>
+        </div>
+      </div>
+      <div class="fc" data-num="02">
+        <div class="fc-ico">🤖</div>
+        <div class="fc-title">AI &amp; LLM Integration</div>
+        <p class="fc-desc">Production LLM retrieval microservices, embeddings-based semantic search pipelines, and agentic AI governance frameworks delivering measurable accuracy improvements at enterprise scale.</p>
+        <div class="fc-tags">
+          <span class="fc-tag">LLM APIs</span><span class="fc-tag">Embeddings</span>
+          <span class="fc-tag">Semantic Search</span><span class="fc-tag">RAG</span>
+        </div>
+      </div>
+      <div class="fc" data-num="03">
+        <div class="fc-ico">☁️</div>
+        <div class="fc-title">Cloud-Native Delivery</div>
+        <p class="fc-desc">Full AWS lifecycle — Terraform IaC, ECS Fargate serverless containers, EKS orchestration, ECR image management, and automated multi-environment CI/CD pipelines.</p>
+        <div class="fc-tags">
+          <span class="fc-tag">AWS ECS/EKS</span><span class="fc-tag">Kubernetes</span>
+          <span class="fc-tag">Terraform</span><span class="fc-tag">Docker</span>
+        </div>
+      </div>
+      <div class="fc" data-num="04">
+        <div class="fc-ico">🔐</div>
+        <div class="fc-title">Security Engineering</div>
+        <p class="fc-desc">OAuth2 Auth Code &amp; Device Code flows, JWT validation, RBAC enforcement, mTLS, Okta SSO, and continuous SAST scanning via Veracode and SonarQube integrated into every pipeline.</p>
+        <div class="fc-tags">
+          <span class="fc-tag">OAuth2</span><span class="fc-tag">JWT / mTLS</span>
+          <span class="fc-tag">Veracode</span><span class="fc-tag">SonarQube</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-sec section" id="education">
+  <div class="w">
+    <div class="eyebrow">Education</div>
+    <h2 class="sec-title">Academic <em>foundation.</em></h2>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-ico">🎓</div>
+        <div>
+          <div class="edu-deg">Master of Science — Computer Science</div>
+          <div class="edu-school">Northwest Missouri State University</div>
+          <div class="edu-yr">Aug 2023 → Dec 2024 · United States</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-ico">📐</div>
+        <div>
+          <div class="edu-deg">B.E. — Electronics &amp; Communication Engineering</div>
+          <div class="edu-school">Bonam Venkata Chalamayya Engineering College</div>
+          <div class="edu-yr">Jun 2018 → Apr 2022 · India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="contact-inner reveal">
+    <div class="contact-left">
+      <div class="eyebrow">Contact</div>
+      <h2 class="sec-title">Open to great<br><em>opportunities.</em></h2>
+      <p>I'm actively seeking backend engineering roles to architect high-scale distributed systems and contribute to cutting-edge AI/LLM integrations. Let's build something extraordinary together.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:sowmyakondepati@email.com" class="c-btn">
+        <div class="c-ico">✉</div>
+        <div>
+          <div>Email Me</div>
+          <span class="c-label">sowmyakondepati@email.com</span>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/sowmyakondepati" class="c-btn">
+        <div class="c-ico" style="font-family:'Inconsolata',monospace;font-size:14px;font-weight:700">in</div>
+        <div>
+          <div>LinkedIn</div>
+          <span class="c-label">linkedin.com/in/sowmyakondepati</span>
+        </div>
+      </a>
+      <a href="https://github.com/sowmyakondepati" class="c-btn">
+        <div class="c-ico">⌥</div>
+        <div>
+          <div>GitHub</div>
+          <span class="c-label">github.com/sowmyakondepati</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">Sowmya Kondepati</div>
+  <p>Java Backend Developer · Cloud-Native · AI Integration · © 2025</p>
+  <p style="font-family:'Inconsolata',monospace;font-size:11px">&lt;/portfolio&gt;</p>
+</footer>
+
+<script>
+const io = new IntersectionObserver(
+  entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on') }),
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
